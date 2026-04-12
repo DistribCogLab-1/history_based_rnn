@@ -6,7 +6,7 @@ $$
 I_{\text{ext}} = W_{\text{in}}\, u + \mathcal{N}(0, 0.01) \tag{1}
 $$
 
-![equation](https://latex.codecogs.com/png.image?\dpi{130}I_{\text{ext}} = W_{\text{in}}\, u + \mathcal{N}(0,0.01))
+![External current equation](assets/equations/I_ext.svg)
 
 
 This external current drives a recurrent neural network modeled by a system of Ncoupled first-order differential equations, which govern the dynamics of the total synaptic current for each neuron according to the following equation:
