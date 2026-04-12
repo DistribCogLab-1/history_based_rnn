@@ -2,30 +2,20 @@
 Code Implementing a biologically informed rate neural network (biRNN) modelling approach by extending previous methods. The continuous biRNN was made up of 500 interconnected neurons organized into groups with different properties corresponding to cortical and thalamic circuits (PPC, PUL, & TRN), as described below (Structured Network Implementation). Activity of these units were driven by an external current driven by an input stimulus (u), passed through an input weight matrix (W_in), and augmented with additive Gaussian noise.
 
 
-$$
-I_{\text{ext}} = W_{\text{in}}\, u + \mathcal{N}(0, 0.01) \tag{1}
-$$
-
 ![External current equation](assets/equations/I_ext.svg)
 
 
 This external current drives a recurrent neural network modeled by a system of Ncoupled first-order differential equations, which govern the dynamics of the total synaptic current for each neuron according to the following equation:
 
-$$
-\tau_s \frac{d I_s}{dt} = -I_s + W^{\text{rate}}\, r^{\text{rate}} + I_{\text{ext}} \tag{2}
-$$
+![Synaptic dynamics equation](assets/equations/synaptic_dynamics.svg)
 
 Where τ_s gives the synaptic decay constant, I_s is the synaptic current variable, r^rate is the firing rate, and W^rate is the weight matrix of connections within the network (Examples: Figure S5.2 B, see Structured Network Implementation, below, for details of the weight matrix constraints). To obtain the current firing rate (r^rate), the synaptic current 〖(I〗_s) is passed through a nonlinearity given by the firing rate activation function (f_rate (x)). In our implementation, we use a threshold-linear function with an upper bound chosen for biological plausibility. In the biRNN model employed in this study, the firing rate functions for both the PPC and the PUL were implemented as standard threshold-linear functions without further modifications. In contrast, to mimic the sharper and offset activation functions observed in these cells, the TRN utilized a threshold-linear function with a shifted threshold relative to the total synaptic current, followed by a steep increase in firing rate once the threshold was exceeded.
 
-$$
-r^{\text{rate}} = f_{\text{rate}}(I_s) \tag{3}
-$$
+![Firing rate equation](assets/equations/firing_rate.svg)
 
 The network output at time t is then computed as a linear combination of the neuron firing rates (r^rate), weighted by a trained readout matrix (W_out), with an added bias term (b_out).
 
-$$
-o = W_{\text{out}}\, r^{\text{rate}} + b_{\text{out}} \tag{4}
-$$
+![Output equation](assets/equations/output.svg)
 
 # Data
 
